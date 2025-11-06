@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdPersonAdd } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd } from 'react-icons/md';
 import { type TabType, type MenuItem } from '../../types';
 
 interface MenuSection {
@@ -23,6 +23,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                     icon: MdPersonAdd,
                     description: 'Registrar nuevo cliente en el sistema',
                 }
+            ]
+        },
+        {
+            title: 'Operaciones de Billetera',
+            items: [
+                {
+                    id: 'charge',
+                    name: 'Recargar Billetera',
+                    icon: MdAttachMoney,
+                    description: 'Agregar saldo a la billetera virtual',
+                },
             ]
         },
     ];

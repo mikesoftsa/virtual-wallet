@@ -30,4 +30,22 @@ export class Wallet {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  charge(amount: number): void {
+    this.validateAmount(amount, 'cargar');
+    this.balance = Number(
+      (
+        parseFloat(this.balance.toString()) + parseFloat(amount.toString())
+      ).toFixed(2),
+    );
+  }
+
+  private validateAmount(amount: number, operation: string): void {
+    if (amount <= 0) {
+      throw new Error(`El monto para ${operation} debe ser mayor a cero`);
+    }
+    if (amount > 1000000) {
+      throw new Error(`El monto para ${operation} excede el límite permitido`);
+    }
+  }
 }

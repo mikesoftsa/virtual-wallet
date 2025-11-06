@@ -5,7 +5,8 @@ import { Sidebar } from './components/layout/Sidebar';
 import { ContentHeader } from './components/layout/ContentHeader';
 import { CustomerForm } from './components/customers/CustomerForm';
 import { type TabType, type AlertState, type MenuItem } from './types';
-import { MdPersonAdd } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd } from 'react-icons/md';
+import { ChargeForm } from './components/wallets/ChargeForm';
 
 const ALERT_AUTO_HIDE_DURATION = 5000;
 
@@ -24,6 +25,12 @@ function App() {
         name: 'Registrar Cliente',
         icon: MdPersonAdd,
         description: 'Registrar nuevo cliente en el sistema'
+      },
+      {
+        id: 'charge',
+        name: 'Recargar Billetera',
+        icon: MdAttachMoney,
+        description: 'Agregar saldo a la billetera virtual',
       },
     ],
     []
@@ -56,6 +63,13 @@ function App() {
       case 'register':
         return (
           <CustomerForm
+            onSuccess={(message) => showAlert('success', message)}
+            onError={(message) => showAlert('error', message)}
+          />
+        );
+      case 'charge':
+        return (
+          <ChargeForm
             onSuccess={(message) => showAlert('success', message)}
             onError={(message) => showAlert('error', message)}
           />

@@ -9,13 +9,20 @@ export interface Customer {
     createdAt: string;
 }
 
+export interface Wallet {
+    id: string;
+    customerId: string;
+    balance: number;
+    updatedAt: string;
+}
+
 export interface AlertState {
     show: boolean;
     type: 'success' | 'error' | 'warning' | 'info';
     message: string;
 }
 
-export type TabType = 'register';
+export type TabType = 'register' | 'charge';
 
 export interface MenuItem {
     id: TabType;
