@@ -1,0 +1,32 @@
+import type { ElementType } from 'react';
+
+export interface Customer {
+    id: string;
+    document: string;
+    names: string;
+    email: string;
+    celular: string;
+    createdAt: string;
+}
+
+export interface AlertState {
+    show: boolean;
+    type: 'success' | 'error' | 'warning' | 'info';
+    message: string;
+}
+
+export type TabType = 'register';
+
+export interface MenuItem {
+    id: TabType;
+    name: string;
+    icon: ElementType;
+    description: string;
+}
+
+export interface CreateCustomerRequest {
+    document: string;
+    names: string;
+    email: string;
+    celular: string;
+}
