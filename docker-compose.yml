@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wallet-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: wallet_db
+      MYSQL_USER: wallet_user
+      MYSQL_PASSWORD: wallet_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - wallet-network
+
+  database-service:
+    build:
+      context: ./database-service
+      dockerfile: Dockerfile
+    container_name: wallet-db-service
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: wallet_user
+      DB_PASSWORD: wallet_pass
+      DB_DATABASE: wallet_db
+      NODE_ENV: development
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    networks:
+      - wallet-network
+
+  client-service:
+    build:
+      context: ./client-service
+      dockerfile: Dockerfile
+    container_name: wallet-client-service
+    environment:
+      DATABASE_SERVICE_URL: http://database-service:3001
+      NODE_ENV: development
+      PORT: 3002
+    ports:
+      - "3002:3002"
+    depends_on:
+      - database-service
+    networks:
+      - wallet-network
+
+  web-client:
+    build:
+      context: ./web-client
+      dockerfile: Dockerfile
+    container_name: wallet-web-client
+    environment:
+      VITE_API_URL: http://localhost:3002
+    ports:
+      - "3000:3000"
+    depends_on:
+      - client-service
+    networks:
+      - wallet-network
+
+volumes:
+  mysql_data:
+
+networks:
+  wallet-network:
+    driver: bridge
