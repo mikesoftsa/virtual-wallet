@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdAttachMoney, MdPersonAdd, MdCreditCard } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd, MdCreditCard, MdAccountBalanceWallet } from 'react-icons/md';
 import { type TabType, type MenuItem } from '../../types';
 
 interface MenuSection {
@@ -34,6 +34,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                     icon: MdAttachMoney,
                     description: 'Agregar saldo a la billetera virtual',
                 },
+                {
+                    id: 'balance',
+                    name: 'Consultar Saldo',
+                    icon: MdAccountBalanceWallet,
+                    description: 'Ver saldo actual de la billetera',
+                }
             ]
         },
         {

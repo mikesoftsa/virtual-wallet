@@ -40,6 +40,10 @@ export class Wallet {
     );
   }
 
+  getBalance(): number {
+    return this.balance;
+  }
+
   private validateAmount(amount: number, operation: string): void {
     if (amount <= 0) {
       throw new Error(`El monto para ${operation} debe ser mayor a cero`);

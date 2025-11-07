@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import { Wallet } from './entities/wallet.entity';
 import { Customer } from '../customers/entities/customer.entity';
 import { ChargeWalletDto } from './dtos/charge-wallet.dto';
+import { BalanceCheckDto } from './dtos/balance-check.dto';
 
 @Injectable()
 export class WalletsService {
@@ -43,6 +44,29 @@ export class WalletsService {
     } catch (error) {
       throw new BadRequestException((error as Error).message);
     }
+  }
+
+  async checkBalance(balanceCheckDto: BalanceCheckDto): Promise<Wallet> {
+    const customer = await this.validateCustomer(
+      balanceCheckDto.document,
+      balanceCheckDto.celular,
+    );
+
+    const wallet = await this.walletRepository.findOne({
+      where: { customerId: customer.id },
+      relations: ['customer'],
+    });
+
+    if (!wallet) {
+      const newWallet = this.walletRepository.create({
+        customerId: customer.id,
+        balance: 0,
+        customer: customer,
+      });
+      return await this.walletRepository.save(newWallet);
+    }
+
+    return wallet;
   }
 
   private async validateCustomer(

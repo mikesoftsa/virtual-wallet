@@ -5,9 +5,10 @@ import { Sidebar } from './components/layout/Sidebar';
 import { ContentHeader } from './components/layout/ContentHeader';
 import { CustomerForm } from './components/customers/CustomerForm';
 import { type TabType, type AlertState, type MenuItem } from './types';
-import { MdAttachMoney, MdPersonAdd, MdCreditCard } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd, MdCreditCard, MdAccountBalanceWallet } from 'react-icons/md';
 import { ChargeForm } from './components/wallets/ChargeForm';
 import { PaymentForm } from './components/payments/PaymentForm';
+import { BalanceCheck } from './components/wallets/BalanceCheck';
 
 const ALERT_AUTO_HIDE_DURATION = 5000;
 
@@ -32,6 +33,12 @@ function App() {
         name: 'Recargar Billetera',
         icon: MdAttachMoney,
         description: 'Agregar saldo a la billetera virtual',
+      },
+      {
+        id: 'balance',
+        name: 'Consultar Saldo',
+        icon: MdAccountBalanceWallet,
+        description: 'Ver saldo actual de la billetera',
       },
       {
         id: 'pay',
@@ -84,6 +91,13 @@ function App() {
       case 'pay':
         return (
           <PaymentForm
+            onSuccess={(message) => showAlert('success', message)}
+            onError={(message) => showAlert('error', message)}
+          />
+        );
+      case 'balance':
+        return (
+          <BalanceCheck
             onSuccess={(message) => showAlert('success', message)}
             onError={(message) => showAlert('error', message)}
           />

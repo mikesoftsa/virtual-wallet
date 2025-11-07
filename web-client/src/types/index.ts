@@ -29,7 +29,7 @@ export interface AlertState {
     message: string;
 }
 
-export type TabType = 'register' | 'charge' | 'pay';
+export type TabType = 'register' | 'charge' | 'pay' | 'balance';
 
 export interface MenuItem {
     id: TabType;
