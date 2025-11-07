@@ -5,8 +5,9 @@ import { Sidebar } from './components/layout/Sidebar';
 import { ContentHeader } from './components/layout/ContentHeader';
 import { CustomerForm } from './components/customers/CustomerForm';
 import { type TabType, type AlertState, type MenuItem } from './types';
-import { MdAttachMoney, MdPersonAdd } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd, MdCreditCard } from 'react-icons/md';
 import { ChargeForm } from './components/wallets/ChargeForm';
+import { PaymentForm } from './components/payments/PaymentForm';
 
 const ALERT_AUTO_HIDE_DURATION = 5000;
 
@@ -32,6 +33,12 @@ function App() {
         icon: MdAttachMoney,
         description: 'Agregar saldo a la billetera virtual',
       },
+      {
+        id: 'pay',
+        name: 'Realizar Pago',
+        icon: MdCreditCard,
+        description: 'Pagar con token de confirmación'
+      }
     ],
     []
   );
@@ -70,6 +77,13 @@ function App() {
       case 'charge':
         return (
           <ChargeForm
+            onSuccess={(message) => showAlert('success', message)}
+            onError={(message) => showAlert('error', message)}
+          />
+        );
+      case 'pay':
+        return (
+          <PaymentForm
             onSuccess={(message) => showAlert('success', message)}
             onError={(message) => showAlert('error', message)}
           />

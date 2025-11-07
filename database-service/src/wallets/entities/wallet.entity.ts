@@ -48,4 +48,24 @@ export class Wallet {
       throw new Error(`El monto para ${operation} excede el límite permitido`);
     }
   }
+
+  hasSufficientBalance(amount: number): boolean {
+    return parseFloat(this.balance.toString()) >= parseFloat(amount.toString());
+  }
+
+  private validateSufficientBalance(amount: number): void {
+    if (this.balance < amount) {
+      throw new Error('Saldo insuficiente para realizar la operación');
+    }
+  }
+
+  pay(amount: number): void {
+    this.validateAmount(amount, 'pagar');
+    this.validateSufficientBalance(amount);
+    this.balance = Number(
+      (
+        parseFloat(this.balance.toString()) - parseFloat(amount.toString())
+      ).toFixed(2),
+    );
+  }
 }

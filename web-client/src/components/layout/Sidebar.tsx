@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdAttachMoney, MdPersonAdd } from 'react-icons/md';
+import { MdAttachMoney, MdPersonAdd, MdCreditCard } from 'react-icons/md';
 import { type TabType, type MenuItem } from '../../types';
 
 interface MenuSection {
@@ -36,6 +36,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                 },
             ]
         },
+        {
+            title: 'Sistema de Pagos',
+            items: [
+                {
+                    id: 'pay',
+                    name: 'Realizar Pago',
+                    icon: MdCreditCard,
+                    description: 'Pagar con token de confirmación'
+                }
+            ]
+        }
     ];
 
     const handleItemClick = (itemId: TabType) => {

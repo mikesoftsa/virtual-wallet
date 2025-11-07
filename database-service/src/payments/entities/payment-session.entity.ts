@@ -57,4 +57,74 @@ export class PaymentSession {
   @ManyToOne(() => Customer, (customer) => customer.id, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'customerId' })
   customer: Customer;
+
+  confirm(providedToken: string): void {
+    this.validateSessionStatus();
+    this.validateToken(providedToken);
+    this.validateExpiration();
+
+    this.status = PaymentSessionStatus.CONFIRMED;
+    this.confirmedAt = new Date();
+  }
+
+  cancel(): void {
+    if (this.status !== PaymentSessionStatus.PENDING) {
+      throw new Error('Solo se pueden cancelar sesiones pendientes');
+    }
+    this.status = PaymentSessionStatus.CANCELLED;
+  }
+
+  markAsExpired(): void {
+    this.status = PaymentSessionStatus.EXPIRED;
+  }
+
+  private validateSessionStatus(): void {
+    if (this.status !== PaymentSessionStatus.PENDING) {
+      throw new Error('La sesión de pago no está pendiente de confirmación');
+    }
+  }
+
+  private validateToken(providedToken: string): void {
+    if (this.token !== providedToken) {
+      throw new Error('Token de confirmación inválido');
+    }
+  }
+
+  private validateExpiration(): void {
+    if (this.isExpired()) {
+      this.markAsExpired();
+      throw new Error('El token ha expirado');
+    }
+  }
+
+  isExpired(): boolean {
+    const expirationTime = 10 * 60 * 1000;
+    const now = new Date();
+    return now.getTime() - this.createdAt.getTime() > expirationTime;
+  }
+
+  isConfirmable(): boolean {
+    return this.status === PaymentSessionStatus.PENDING && !this.isExpired();
+  }
+
+  static create(customerId: string, amount: number): PaymentSession {
+    const session = new PaymentSession();
+    session.sessionId = PaymentSession.generateSessionId();
+    session.customerId = customerId;
+    session.amount = amount;
+    session.token = PaymentSession.generateToken();
+    session.status = PaymentSessionStatus.PENDING;
+    session.createdAt = new Date();
+    session.expiresAt = new Date(Date.now() + 10 * 60 * 1000);
+
+    return session;
+  }
+
+  private static generateToken(): string {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+  }
+
+  private static generateSessionId(): string {
+    return `sess_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
 }

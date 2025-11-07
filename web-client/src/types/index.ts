@@ -16,13 +16,20 @@ export interface Wallet {
     updatedAt: string;
 }
 
+export interface PaymentSession {
+  sessionId: string;
+  token: string;
+  customerEmail: string;
+  amount: number;
+}
+
 export interface AlertState {
     show: boolean;
     type: 'success' | 'error' | 'warning' | 'info';
     message: string;
 }
 
-export type TabType = 'register' | 'charge';
+export type TabType = 'register' | 'charge' | 'pay';
 
 export interface MenuItem {
     id: TabType;

@@ -33,13 +33,13 @@ export class DatabaseClientService {
       if (error instanceof AxiosError && error.response) {
         throw new HttpException(
           (error.response.data as { message?: string })?.message ||
-            'Error communicating with database service',
+            'Error al comunicarse con el servicio de base de datos',
           error.response.status || HttpStatus.INTERNAL_SERVER_ERROR,
         );
       }
 
       throw new HttpException(
-        'Database service unavailable',
+        'Servicio de base de datos no disponible',
         HttpStatus.SERVICE_UNAVAILABLE,
       );
     }
@@ -58,13 +58,13 @@ export class DatabaseClientService {
       if (error instanceof AxiosError && error.response) {
         throw new HttpException(
           (error.response.data as { message?: string })?.message ||
-            'Error communicating with database service',
+            'Error al comunicarse con el servicio de base de datos',
           error.response.status || HttpStatus.INTERNAL_SERVER_ERROR,
         );
       }
 
       throw new HttpException(
-        'Database service unavailable',
+        'Servicio de base de datos no disponible',
         HttpStatus.SERVICE_UNAVAILABLE,
       );
     }

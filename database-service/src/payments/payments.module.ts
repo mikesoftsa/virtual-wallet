@@ -3,8 +3,9 @@ import { PaymentsController } from './payments.controller';
 import { PaymentsService } from './payments.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PaymentSession } from './entities/payment-session.entity';
-import { Customer } from 'src/customers/entities/customer.entity';
-import { WalletsModule } from 'src/wallets/wallets.module';
+import { Customer } from '../customers/entities/customer.entity';
+import { WalletsModule } from '../wallets/wallets.module';
+import { EmailService } from '../common/services/email.service';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { WalletsModule } from 'src/wallets/wallets.module';
     WalletsModule,
   ],
   controllers: [PaymentsController],
-  providers: [PaymentsService],
+  providers: [PaymentsService, EmailService],
+  exports: [PaymentsService],
 })
 export class PaymentsModule {}

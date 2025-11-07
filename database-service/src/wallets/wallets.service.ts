@@ -61,4 +61,36 @@ export class WalletsService {
 
     return customer;
   }
+
+  async findByCustomerId(customerId: string): Promise<Wallet> {
+    const wallet = await this.walletRepository.findOne({
+      where: { customerId },
+      relations: ['customer'],
+    });
+
+    if (!wallet) {
+      throw new NotFoundException('Wallet no encontrada para el cliente');
+    }
+
+    return wallet;
+  }
+
+  async hasSufficientBalance(
+    customerId: string,
+    amount: number,
+  ): Promise<boolean> {
+    const wallet = await this.findByCustomerId(customerId);
+    return wallet.hasSufficientBalance(amount);
+  }
+
+  async pay(customerId: string, amount: number): Promise<Wallet> {
+    const wallet = await this.findByCustomerId(customerId);
+
+    try {
+      wallet.pay(amount);
+      return await this.walletRepository.save(wallet);
+    } catch (error) {
+      throw new BadRequestException((error as Error).message);
+    }
+  }
 }
