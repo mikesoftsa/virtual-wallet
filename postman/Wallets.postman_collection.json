@@ -1,0 +1,175 @@
+{
+	"info": {
+		"_postman_id": "3e7b2421-1eb7-48b0-ac17-86d0a3a6f487",
+		"name": "Wallets",
+		"description": "Colección de endpoints para la gestión de billeteras virtuales.\n\nEsta colección permite recargar saldo y consultar el balance de las billeteras de los clientes.\n\n**Base URL:** `http://localhost:3002/api/client`\n\n**Notas importantes:**\n- Las billeteras se crean automáticamente al recargar por primera vez\n- Los montos se manejan en decimales (USD)\n- El saldo mínimo es $0.00\n\n**Autenticación:** No requerida",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4513113"
+	},
+	"item": [
+		{
+			"name": "Charge Wallet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"document\": \"0920752326\",\n    \"celular\": \"0994757867\",\n    \"amount\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/api/client/wallets/charge",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"api",
+						"client",
+						"wallets",
+						"charge"
+					]
+				},
+				"description": "Recarga saldo a la billetera virtual de un cliente.\n\n**Parámetros requeridos:**\n- `document` (string): Número de documento del cliente\n- `celular` (string): Número de celular del cliente\n- `amount` (number): Monto a recargar (debe ser mayor a 0)\n\n**Validaciones:**\n- El cliente debe existir y los datos (documento y celular) deben coincidir\n- El monto debe ser mayor a 0\n- Si el cliente no tiene billetera, se crea automáticamente\n\n**Proceso:**\n1. Verifica que el cliente existe\n2. Busca o crea la billetera del cliente\n3. Suma el monto al saldo actual\n4. Retorna el nuevo saldo\n\n**Respuesta exitosa (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Billetera recargada exitosamente\",\n  \"data\": {\n    \"id\": \"uuid\",\n    \"customerId\": \"uuid\",\n    \"balance\": 10.00,\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}\n```\n\n**Errores posibles:**\n- `404 Not Found`: Cliente no encontrado o datos no coinciden\n- `400 Bad Request`: Monto inválido (debe ser mayor a 0)"
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"document\": \"0920752326\",\n    \"celular\": \"0994757867\",\n    \"amount\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3002/api/client/wallets/charge",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3002",
+							"path": [
+								"api",
+								"client",
+								"wallets",
+								"charge"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"success\": true,\n  \"message\": \"Billetera recargada exitosamente\",\n  \"data\": {\n    \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"customerId\": \"123e4567-e89b-12d3-a456-426614174001\",\n    \"balance\": 10.00,\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Balance",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/api/client/wallets/balance?document=0920752326&celular=0994757867",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"api",
+						"client",
+						"wallets",
+						"balance"
+					],
+					"query": [
+						{
+							"key": "document",
+							"value": "0920752326",
+							"description": "Número de documento del cliente"
+						},
+						{
+							"key": "celular",
+							"value": "0994757867",
+							"description": "Número de celular del cliente"
+						}
+					]
+				},
+				"description": "Consulta el saldo actual de la billetera de un cliente.\n\n**Parámetros requeridos (query):**\n- `document` (string): Número de documento del cliente\n- `celular` (string): Número de celular del cliente\n\n**Validaciones:**\n- El cliente debe existir y los datos (documento y celular) deben coincidir\n- El cliente debe tener una billetera creada\n\n**Proceso:**\n1. Verifica que el cliente existe\n2. Busca la billetera del cliente\n3. Retorna el saldo actual\n\n**Respuesta exitosa (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Saldo consultado exitosamente\",\n  \"data\": {\n    \"id\": \"uuid\",\n    \"customerId\": \"uuid\",\n    \"balance\": 10.00,\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}\n```\n\n**Errores posibles:**\n- `404 Not Found`: Cliente no encontrado, datos no coinciden o billetera no existe\n\n**Nota:** Si el cliente no tiene billetera, primero debe recargar saldo para que se cree automáticamente."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3002/api/client/wallets/balance?document=0920752326&celular=0994757867",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3002",
+							"path": [
+								"api",
+								"client",
+								"wallets",
+								"balance"
+							],
+							"query": [
+								{
+									"key": "document",
+									"value": "0920752326"
+								},
+								{
+									"key": "celular",
+									"value": "0994757867"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"success\": true,\n  \"message\": \"Saldo consultado exitosamente\",\n  \"data\": {\n    \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"customerId\": \"123e4567-e89b-12d3-a456-426614174001\",\n    \"balance\": 10.00,\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+				}
+			]
+		}
+	]
+}

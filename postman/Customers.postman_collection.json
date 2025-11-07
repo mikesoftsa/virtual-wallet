@@ -1,0 +1,95 @@
+{
+	"info": {
+		"_postman_id": "f31e203e-7fb2-436d-a77b-f35355753c17",
+		"name": "Customers",
+		"description": "Colección de endpoints para la gestión de clientes en la Billetera Virtual.\n\nEsta colección permite registrar y consultar clientes en el sistema.\n\n**Base URL:** `http://localhost:3002/api/client`\n\n**Autenticación:** No requerida",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4513113"
+	},
+	"item": [
+		{
+			"name": "Create Customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"document\": \"0920752326\",\n    \"names\": \"Jorge Triana\",\n    \"email\": \"mike10030@hotmail.com\",\n    \"celular\": \"0994757867\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/api/client/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"api",
+						"client",
+						"customers"
+					]
+				},
+				"description": "Registra un nuevo cliente en el sistema.\n\n**Parámetros requeridos:**\n- `document` (string): Número de documento del cliente (mínimo 5 caracteres)\n- `names` (string): Nombres completos del cliente (mínimo 2 caracteres)\n- `email` (string): Correo electrónico válido del cliente\n- `celular` (string): Número de celular del cliente (mínimo 10 caracteres, solo números)\n\n**Validaciones:**\n- El documento debe ser único\n- El email debe tener un formato válido\n- El celular solo debe contener números\n\n**Respuesta exitosa (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Cliente registrado exitosamente\",\n  \"data\": {\n    \"id\": \"uuid\",\n    \"document\": \"0920752326\",\n    \"names\": \"Jorge Triana\",\n    \"email\": \"mike10030@hotmail.com\",\n    \"celular\": \"0994757867\",\n    \"createdAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}\n```\n\n**Errores posibles:**\n- `400 Bad Request`: Datos inválidos o faltantes\n- `409 Conflict`: El documento o email ya está registrado"
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"document\": \"0920752326\",\n    \"names\": \"Jorge Triana\",\n    \"email\": \"mike10030@hotmail.com\",\n    \"celular\": \"0994757867\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3002/api/client/customers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3002",
+							"path": [
+								"api",
+								"client",
+								"customers"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"success\": true,\n  \"message\": \"Cliente registrado exitosamente\",\n  \"data\": {\n    \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"document\": \"0920752326\",\n    \"names\": \"Jorge Triana\",\n    \"email\": \"mike10030@hotmail.com\",\n    \"celular\": \"0994757867\",\n    \"createdAt\": \"2024-01-01T00:00:00.000Z\"\n  },\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+				}
+			]
+		}
+	]
+}
